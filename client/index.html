@@ -4,31 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MainMenu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=New+Rocker&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="./css/style.css" />
   </head>
 
   <body>
     <header>
-      <h1>Monster Arena</h1>
+      <h1 class="font_1">Monster Arena</h1>
     </header>
-    <main>
-      <div id="newGame">
-        <form action="/start" method="POST">
-          <label for="playerName">Name:</label>
+    <main class="container game_start player">
+      <div >
+        <form action="/start" method="POST" class="player">
+          <!-- <label for="playerName" class="font_1 player blocky">Name:</label>  Rimuoverei questa parte, con la vv benedizione-->
           <input
+            class="blocky font_1"
             type="text"
             id="playerName"
             name="playerName"
             placeholder="Insert your name..."
             required
           />
-          <button type="submit">New Game</button>
+          <button class="blocky font_1" type="submit" >New Game</button>
         </form>
+        <hr>
       </div>
-      <div id="continue">
-        <button type="button">Continue</button>
+      <div class="blocky" id="continue">
+        <button class="blocky font_1" type="button">Continue</button>
       </div>
     </main>
-    <footer>Tom, Max, Dav</footer>
+    <footer>Brought to you by Tom, Max, Dav, Lor</footer>
   </body>
 </html>

@@ -11,20 +11,90 @@
   
   &.monster {
     text-shadow: -2px -2px rgb(159, 233, 181);
-
   }
 }
 
 /* palette */
 
-:root {
-   
-}
+
 
 body {
-    background-image: url(https://live.staticflickr.com/6120/6328627706_9d0c0f3f48_b.jpg);
-    background-size: cover;
+  background-image: url(https://live.staticflickr.com/6120/6328627706_9d0c0f3f48_b.jpg);
+  background-repeat: no-repeat;
+
+  background-position: 0 0;
+  background-size: 100vw 100vh;
 }
+
+/* INDEX */
+
+.container.game_start {
+  background-image: url(https://img.magnific.com/free-photo/grunge-style-canvas-texture-background-with-splats-stains_1048-13161.jpg?semt=ais_hybrid&w=740&q=80);
+}
+
+header h1 {
+  color: white;
+  margin: auto;
+  margin-bottom: 1em;
+  text-align: center;
+  font-size: 3em;;
+}
+
+main {
+  width: 40%;
+  min-height: 20em;
+  margin: auto;
+  margin-bottom: 4em;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 3em;
+
+  button {
+    min-height: 3em;
+    min-width: 70%;
+    margin: auto;
+
+    font-size: 1.2em;
+  }
+
+  input[type="text"], textarea {
+    min-height: 1em;
+    min-width: calc(70% - 10px);
+    margin: auto;
+    margin-bottom: 2em;
+    margin-top: 2em;
+    background-color: rgba(1,1, 1, 0);
+    border: none;
+    border-bottom: 4px dashed rgb(124, 94, 17);
+    
+    padding-bottom: 0px;
+    font-size: 1.6em;
+    text-align: center;
+  }
+
+  label {
+    font-size: 2em;
+  }
+
+  hr {
+    margin: 2em;
+    color:darkgoldenrod;
+    border-width: 2px;
+  }
+}
+
+footer {
+  color: white;
+  font-size: 0.8em;
+}
+
+.blocky {
+  display: block;
+}
+
+
 
 meter {
     /* The gray background in Firefox */
@@ -207,7 +277,6 @@ meter::-webkit-meter-even-less-good-value {
     background-color: rgba(53, 41, 15, 0.3);
     border: none;
     width: 30%;
-
 }
 
 .player button:hover {
