@@ -55,7 +55,8 @@ function createMonster()
 
 function findGame(req, res)
 {
-  const game = games.get(req.cookies.gameId);
+  const gameId = Number(req.cookies.gameId);
+  const game = Number.isInteger(gameId) ? games.get(gameId) : null;
 
   if (!game) {
     res.status(404).json({ error: "No active game was found." });
