@@ -19,7 +19,7 @@ async function sendUsername(event) {
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.error ?? "Impossibile avviare la partita.");
+            throw new Error(result.error ?? "Impossibile avviare la partita");
         }
 
         window.location.assign("/game.html");
