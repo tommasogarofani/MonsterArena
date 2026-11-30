@@ -15,14 +15,22 @@ export class AbilityRequirementInterface
 export class RequirementPredicateInterface extends AbilityRequirementInterface
 {
   #predicate;
+  #failureMessage;
 
-  constructor(predicate)
+  constructor(predicate, failureMessage = undefined)
   {
     super();
     if (typeof predicate !== "function")
       throw new TypeError("An Ability requirement must be a function.");
+    if (failureMessage !== undefined && (typeof failureMessage !== "string" || !failureMessage.trim()))
+      throw new TypeError("An Ability requirement failure message must be a non-empty string.");
 
     this.#predicate = predicate;
+    this.#failureMessage = failureMessage;
+  }
+
+  get failureMessage() {
+    return this.#failureMessage;
   }
 
   verify(casters, targets, ...argv) {

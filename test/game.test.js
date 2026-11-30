@@ -77,6 +77,19 @@ test("healing restores health, consumes 20 mana, and the monster still counterat
   assert.equal(player.stats.mp.value, 40);
 });
 
+test("healing at full health throws an action error without changing the battle", () => {
+  const { player, battle, system } = createGame();
+
+  assert.throws(
+    () => system.executeTurn("heal"),
+    error => error instanceof BattleActionError && error.message === "You already have full health."
+  );
+  assert.equal(battle.turn, 0);
+  assert.equal(player.stats.hp.value, 100);
+  assert.equal(player.stats.mp.value, 60);
+  assert.equal(battle.monsters.members[0].stats.hp.value, 30);
+});
+
 test("magic with insufficient mana does not change the battle", () => {
   const { player, battle, system } = createGame();
   player.stats.mp = 10;

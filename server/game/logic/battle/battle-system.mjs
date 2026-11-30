@@ -104,8 +104,11 @@ export class BattleSystem
       throw new BattleActionError("A defeated entity cannot act.");
 
     for (const requirement of action.requirements) {
-      if (!requirement.verify(casters.members, targets.members))
-        throw new BattleActionError(`Requirements not met for "${action.name}".`);
+      if (!requirement.verify(casters.members, targets.members)) {
+        throw new BattleActionError(
+          requirement.failureMessage ?? `Requirements not met for "${action.name}".`
+        );
+      }
     }
   }
 

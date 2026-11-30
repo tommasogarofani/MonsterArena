@@ -2,7 +2,10 @@ import { EntityStats } from "./entity-stats.mjs";
 import { EntityInterface } from "./entity.mjs";
 import { Ability } from "./actions/ability.mjs";
 import { EffectDamage, EffectHeal, EffectRestoreMana } from "./actions/effect.mjs";
-import { RequirementStatsCost } from "./actions/requirement.mjs";
+import {
+  RequirementPredicateInterface,
+  RequirementStatsCost
+} from "./actions/requirement.mjs";
 
 
 
@@ -46,7 +49,11 @@ export class PlayerNormal extends EntityPlayerInterface
       new Ability({
         name: "heal",
         effects: [new EffectHeal([25, 35])],
-        costRequirements: new RequirementStatsCost(new EntityStats(0, 20))
+        costRequirements: new RequirementStatsCost(new EntityStats(0, 20)),
+        conditionRequirements: new RequirementPredicateInterface(
+          casters => casters.every(caster => caster.stats.hp.value < caster.stats.mhp.value),
+          "You already have full health."
+        )
       })
     ]);
   }
