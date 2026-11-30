@@ -28,7 +28,9 @@ async function sendAction(action) {
     try {
         showGame(await requestJson(`/${action}`, { method: "POST" }));
     } catch (error) {
-        alert(error instanceof Error ? error.message : "Errore di connessione al server");
+        playerMessage.textContent = error instanceof Error
+            ? error.message
+            : "Errore di connessione al server";
     }
 }
 
@@ -36,8 +38,10 @@ async function loadGame() {
     try {
         showGame(await getState());
     } catch (error) {
-        alert(error instanceof Error ? error.message : "Errore di connessione al server");
-        window.location.assign("/");
+        playerMessage.textContent = error instanceof Error
+            ? error.message
+            : "Errore di connessione al server";
+        window.setTimeout(() => window.location.assign("/"), 2000);
     }
 }
 
@@ -78,5 +82,9 @@ function showGame({ battle, message, status }) {
     document.querySelectorAll("[data-action]").forEach(button => {
         button.disabled = status !== "playing";
     });
+
+    if (status === "lost") {
+        window.location.assign("/");
+    }
 }
 
