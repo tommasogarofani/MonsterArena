@@ -18,6 +18,7 @@ export class RequirementPredicateInterface extends AbilityRequirementInterface
 
   constructor(predicate)
   {
+    super();
     if (typeof predicate !== "function")
       throw new TypeError("An Ability requirement must be a function.");
 
@@ -36,6 +37,7 @@ export class RequirementStatsInterface extends AbilityRequirementInterface
   #stats;
 
   constructor(stats) {
+    super();
     this.stats = stats;
   }
 
@@ -72,6 +74,7 @@ export class RequirementEntityListInterface extends AbilityRequirementInterface
   #entities;
 
   constructor(entities) {
+    super();
     this.entities = entities;
   }
 
