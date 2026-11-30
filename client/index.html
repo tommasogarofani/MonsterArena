@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MainMenu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=New+Rocker&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1 class="font_1">Monster Arena</h1>
+    </header>
+    <main class="container game_start player">
+      <div >
+        <form action="/start" method="POST" class="player">
+          <!-- <label for="playerName" class="font_1 player blocky">Name:</label>  Rimuoverei questa parte, con la vv benedizione-->
+          <input
+            class="blocky font_1"
+            type="text"
+            id="playerName"
+            name="playerName"
+            placeholder="Insert your name..."
+            required
+          />
+          <button class="blocky font_1" type="submit" >New Game</button>
+        </form>
+        <hr>
+      </div>
+      <div class="blocky" id="continue">
+        <button class="blocky font_1" type="button">Continue</button>
+      </div>
+    </main>
+    <footer>Brought to you by Tom, Max, Dav, Lor</footer>
+  </body>
+</html>
