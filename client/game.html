@@ -14,7 +14,7 @@
 
     <link rel="stylesheet" href="./css/style.css">
 
-    <script src="js/game.js"></script>
+    <script src="js/game.js" defer></script>
 </head>
 
 <body>
@@ -26,9 +26,9 @@
                 <div class="name_container">
                     <h1 class="name player font_1">Svalvolas</h1>
                 </div>
-                
-                <div class="attribute_container h_flex">
-                    <div class="attribute player v_flex">
+
+                <div class="attribute_container">
+                    <div class="attribute player">
                         <meter class="health_bar" value="10" min="0" max="100" optimum="100" high="70" low="20"></meter>
                         <p class="label font_1">Health</p>
                     </div>
@@ -39,10 +39,10 @@
                     </div>
                 </div>
 
-                <div class="action_container player h_flex">
-                    <button class="font_1">Fendente</button>
-                    <button class="font_1">Malocchio</button>
-                    <button class="font_1">Benedizione</button>
+                <div class="action_container player">
+                    <button class="font_1" data-action="attack">Fendente</button>
+                    <button class="font_1" data-action="magic">Malocchio</button>
+                    <button class="font_1" data-action="heal">Benedizione</button>
                 </div>
 
                 <div class="message_container">
@@ -57,10 +57,11 @@
                 <div class="name_container monster">
                     <h1 class="name monster font_1">Gobelandro</h1>
                 </div>
-                
-                <div class="attribute_container monster h_flex">
-                    <div class="attribute monster v_flex">
-                        <meter class="health_bar monster" value="7" min="0" max="100" optimum="100" high="70" low="20"></meter>
+
+                <div class="attribute_container monster">
+                    <div class="attribute monster">
+                        <meter class="health_bar monster" value="7" min="0" max="100" optimum="100" high="70"
+                            low="20"></meter>
                         <p class="label font_1">Health</p>
                     </div>
 
@@ -71,7 +72,7 @@
                 </div>
             </div>
         </div>
-        
+
     </div>
 
 </body>
