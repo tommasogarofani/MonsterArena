@@ -125,63 +125,35 @@ footer {
 .charsheet {
   width: 40%;
   min-height: 12em;
-  padding: 1em;
 
   border-radius: 1em;
+
+}
+
+.content {
+  padding: 1em;
+
+  &.player {
+    background-image: url(https://img.magnific.com/free-photo/grunge-style-canvas-texture-background-with-splats-stains_1048-13161.jpg?semt=ais_hybrid&w=740&q=80);
+
+    border-radius: 1em;
+    backdrop-filter: contrast(0.6);
+  }
 
   &.player p {
     text-shadow: -1px -1px var(--color-player-secondary);
   }
 
-  &.monster p {
-    text-shadow: -1px -1px var(--color-enemy-secondary);
-  }
-}
-
-.background_image {
-  z-index: -99;
-  display: block;
-
-  position: fixed;
-
-  &.player {
-    background-image: url(https://img.magnific.com/free-photo/grunge-style-canvas-texture-background-with-splats-stains_1048-13161.jpg?semt=ais_hybrid&w=740&q=80);
-
-    top: 2em;
-    left: 2em;
-
-    width: 41%;
-    height: 22em;
-
-    border-radius: 1em;
-    filter: contrast(0.6);
-  }
-
   &.monster {
     background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl0imGPx39dis3N_aht0lVkZNDipw3XvwdFKne4QzhHg&s=10);
 
-    filter: contrast(0.7);
-
-
-    top: 2em;
-    left: 57.5%;
-
-    width: 41%;
-    height: 22em;
-
     border-radius: 1em;
-    filter: contrast(0.4);
+    backdrop-filter: contrast(0.4);
   }
 
-
-}
-
-.contents_player {
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  display: block;
+  &.monster p {
+    text-shadow: -1px -1px var(--color-enemy-secondary);
+  }
 }
 
 .name_container {
@@ -194,7 +166,6 @@ footer {
   min-height: 2em;
   justify-content: space-between;
 
-
 }
 
 .attribute {
@@ -206,7 +177,10 @@ footer {
 
 .action_container {
   justify-content: space-between;
-  height: 4em;
+  height: 3em;
+  button {
+    border-radius: 1em;
+  }
 }
 
 .player button {
