@@ -21,14 +21,14 @@
     <div class="game_space h_flex">
 
         <div class="charsheet player v_flex">
-            <div class="background_image player"></div>
+            
             <div class="content player">
                 <div class="name_container">
                     <h1 class="name player font_1">Svalvolas</h1>
                 </div>
 
-                <div class="attribute_container">
-                    <div class="attribute player">
+                <div class="attribute_container h_flex">
+                    <div class="attribute player v_flex">
                         <meter class="health_bar" value="10" min="0" max="100" optimum="100" high="70" low="20"></meter>
                         <p class="label font_1">Health</p>
                     </div>
@@ -39,7 +39,7 @@
                     </div>
                 </div>
 
-                <div class="action_container player">
+                <div class="action_container player h_flex">
                     <button class="font_1" data-action="attack">Fendente</button>
                     <button class="font_1" data-action="magic">Malocchio</button>
                     <button class="font_1" data-action="heal">Benedizione</button>
@@ -52,7 +52,6 @@
         </div>
 
         <div class="charsheet monster v_flex">
-            <div class="background_image monster"></div>
             <div class="content monster">
                 <div class="name_container monster">
                     <h1 class="name monster font_1">Gobelandro</h1>
