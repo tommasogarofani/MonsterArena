@@ -110,6 +110,11 @@ main {
 }
 
 footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 0.5em;
   color: var(--color-D);
   font-size: 0.8em;
 }
