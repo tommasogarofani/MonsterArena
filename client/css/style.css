@@ -133,16 +133,24 @@ footer {
 
   border-radius: 1em;
 
+  &.player {
+        background-image: url(https://img.magnific.com/free-photo/grunge-style-canvas-texture-background-with-splats-stains_1048-13161.jpg?semt=ais_hybrid&w=740&q=80);
+  }
+
+  &.monster {
+        background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl0imGPx39dis3N_aht0lVkZNDipw3XvwdFKne4QzhHg&s=10);
+  }
 }
 
 .content {
   padding: 1em;
+  background-color: rgba(1, 1, 1, 0);
+  height: 100%;
 
   &.player {
-    background-image: url(https://img.magnific.com/free-photo/grunge-style-canvas-texture-background-with-splats-stains_1048-13161.jpg?semt=ais_hybrid&w=740&q=80);
 
     border-radius: 1em;
-    backdrop-filter: contrast(0.6);
+    backdrop-filter: contrast(0.8);
   }
 
   &.player p {
@@ -150,10 +158,9 @@ footer {
   }
 
   &.monster {
-    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl0imGPx39dis3N_aht0lVkZNDipw3XvwdFKne4QzhHg&s=10);
 
     border-radius: 1em;
-    backdrop-filter: contrast(0.4);
+    backdrop-filter: contrast(0.6);
   }
 
   &.monster p {
