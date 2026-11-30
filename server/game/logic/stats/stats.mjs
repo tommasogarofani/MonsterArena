@@ -46,7 +46,7 @@ export class StatisticInterface
       if (c.valid(data))
         return new c(data);
     }
-    
+
     return undefined;
   }
 
@@ -54,8 +54,8 @@ export class StatisticInterface
     return this;
   }
 
-  sum(stat) {
-    return this.merge(stat, (a, b) => a + b); 
+  add(stat) {
+    return this.merge(stat, (a, b) => a + b);
   }
 
   subtract(stat) {
@@ -102,8 +102,8 @@ export class StatisticScalar extends StatisticInterface
     return this;
   }
 
-  sum(stat) {
-    return this.merge(stat, (a, b) => a + b); 
+  add(stat) {
+    return this.merge(stat, (a, b) => a + b);
   }
 
   subtract(stat) {
@@ -140,14 +140,14 @@ export class StatisticRange extends StatisticInterface
   {
     const safeData = StatisticScalar.valid(data)
       ? [data, data]
-      : this.constructor.valid(data)
+      : new.target.valid(data)
         ? [...data]
         : null
     ;
 
     if (!safeData)
       throw new TypeError(`Invalid range data provided: data = ${data}`);
-  
+
     super(safeData.sort((a, b) => a - b));
   }
 
@@ -171,7 +171,7 @@ export class StatisticRange extends StatisticInterface
   }
 
   add(stat) {
-    return this.merge(stat, (a, b) => a + b); 
+    return this.merge(stat, (a, b) => a + b);
   }
 
   subtract(stat) {
