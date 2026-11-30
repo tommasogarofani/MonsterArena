@@ -1,4 +1,5 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cookieParser from "cookie-parser";
 import express from "express";
 import { Battle } from "./game/logic/battle/battle.mjs";
@@ -106,7 +107,7 @@ const port = 3000;
 const app = express();
 const games = new Map();
 let record = createRecord();
-const clientDirectory = path.join(import.meta.url, "../client");
+const clientDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), "../client");
 
 app.use(express.json());
 app.use(cookieParser());

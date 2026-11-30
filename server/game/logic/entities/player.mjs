@@ -6,10 +6,6 @@ import { RequirementStatsCost } from "./actions/requirement.mjs";
 
 
 
-export const PLAYERS = [ PlayerNormal ];
-
-
-
 export class EntityPlayerInterface extends EntityInterface
 {
   #kills;
@@ -55,3 +51,5 @@ export class PlayerNormal extends EntityPlayerInterface
     ]);
   }
 }
+
+export const PLAYERS = [ PlayerNormal ];

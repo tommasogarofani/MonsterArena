@@ -5,10 +5,6 @@ import * as GameEffects from "./actions/effect.mjs";
 
 
 
-export const MONSTERS = [ MonsterSlime, MonsterGoblin, MonsterOrc ];
-
-
-
 export class EntityMonsterInterface extends EntityInterface
 {
   constructor(name, stats, damage) {
@@ -47,3 +43,5 @@ export class MonsterOrc extends EntityMonsterInterface
     super(name, new EntityStats(70), [11, 17]);
   }
 }
+
+export const MONSTERS = [ MonsterSlime, MonsterGoblin, MonsterOrc ];
