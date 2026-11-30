@@ -14,8 +14,8 @@ export class EntityStats
   {
     this.#mhp = new GameStats.StatisticScalar(Math.max(Math.round(mhp), 0));
     this.#mmp = new GameStats.StatisticScalar(Math.max(Math.round(mmp), 0));
-    this.#hp = new GameStats.StatisticScalar(Math.min(this.mhp, Math.max(Math.round(mhp * hpratio), 0)));
-    this.#mp = new GameStats.StatisticScalar(Math.min(this.mmp, Math.max(Math.round(mmp * mpratio), 0)));
+    this.#hp = new GameStats.StatisticScalar(Math.min(this.mhp.value, Math.max(Math.round(mhp * hpratio), 0)));
+    this.#mp = new GameStats.StatisticScalar(Math.min(this.mmp.value, Math.max(Math.round(mmp * mpratio), 0)));
 
     this.#stats = [this.#mhp, this.#mmp, this.#hp, this.#mp];
   }
@@ -45,11 +45,11 @@ export class EntityStats
   }
 
   set hp(hp) {
-    this.#hp.data = Math.min(this.mhp, Math.max(hp, 0));
+    this.#hp.data = Math.min(this.mhp.value, Math.max(hp, 0));
   }
 
   set mp(mp) {
-    this.#mp.data = Math.min(this.mmp, Math.max(mp, 0));
+    this.#mp.data = Math.min(this.mmp.value, Math.max(mp, 0));
   }
 
   merge(stat, func = (a, b) => (a + b) / 2)
@@ -59,8 +59,8 @@ export class EntityStats
     }
 
     // Re-clamping
-    this.hp = this.hp;
-    this.mp = this.mp;
+    this.hp = this.hp.value;
+    this.mp = this.mp.value;
     return this;
   }
 

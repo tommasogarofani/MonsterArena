@@ -45,9 +45,9 @@ export class BattleParty
 
   static validate(members)
   {
-    return members instanceof this.constructor
+    return members instanceof this
       ? members
-      : new this.constructor(Array.isArray(members) ? members : [members])
+      : new this(Array.isArray(members) ? members : [members])
     ;
   }
 

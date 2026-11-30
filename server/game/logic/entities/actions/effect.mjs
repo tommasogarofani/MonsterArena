@@ -20,11 +20,12 @@ export class EffectAmountedInterface extends AbilityEffectInterface
   #range;
 
   constructor(amount) {
+    super();
     this.#range = new StatisticRange(amount);
   }
 
   get amount() {
-    const [min, max] = this.#range.amount;
+    const [min, max] = this.#range.value;
     return Math.round(Math.random() * (max - min) + min);
   }
 
